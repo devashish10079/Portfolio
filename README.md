@@ -1,23 +1,22 @@
-# Devashish Kumar · Engineering portfolio
+# Devashish Kumar · Developer portfolio
 
-A standalone portfolio with an interactive 3D pull-request map, project server room, and developer desk. It uses HTML, CSS, JavaScript, and Canvas without a build step or external dependencies.
+An interactive 3D workspace built with Three.js. PR Galaxy contains 21 verified upstream merges across eight repositories. The server room racks open the projects behind Pulse, ScanSift, and ShopSphere. The laptop, phone, and bookshelf open the stack, coding profiles, and education.
 
 ## Preview
 
-![Devashish Kumar’s portfolio homepage and interactive PR Galaxy](docs/portfolio-preview.webp)
+![Interactive portfolio showing the PR Galaxy, Server Room, and Dev Desk in one 3D workspace](docs/portfolio-preview.webp)
 
 ## Run locally
 
-From the repository root, run:
+Use Node.js 20 or newer.
 
 ```sh
-python3 -m http.server 4173 --bind 127.0.0.1
+npm ci
+npm run dev
 ```
 
-Open [http://localhost:4173/](http://localhost:4173/).
+Open the localhost URL printed by Vite. Run `npm run build` to produce the static site in `dist/`.
 
-- **PR Galaxy:** Drag or use the arrow keys to rotate the map. Select a repository and inspect its merged pull requests. The menus provide direct access to every entry.
-- **Server Room:** Select a rack to read about Pulse, ScanSift, or ShopSphere.
-- **Dev Desk:** Select the laptop, phone, or bookshelf to see the stack, coding profiles, and education.
+Drag the scene or focus it and use the arrow keys to rotate the camera. Click objects in the scene or choose the corresponding navigation controls. The details are also available through the page’s menus on devices without WebGL. Camera movement respects reduced-motion settings.
 
-`data.js` contains the verified December 2026 snapshot of 21 merged upstream pull requests across eight repositories. The three scene images are generated artwork stored under `media/`. The orbit map is drawn in real time.
+`data.js` holds the December 2026 GitHub PR snapshot. All three areas use procedural meshes and materials. The laptop screen is drawn with Canvas as a texture.

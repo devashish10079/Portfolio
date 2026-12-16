@@ -3,118 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b13">
-<meta name="description" content="Devashish Kumar's engineering portfolio. Explore 21 merged upstream pull requests, selected projects, and coding profiles.">
-<title>Devashish Kumar — Software Engineering & Open Source</title>
-<link rel="preload" as="image" href="media/planet.webp">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
+<meta name="theme-color" content="#11141e">
+<meta name="description" content="Explore Devashish Kumar's software engineering portfolio in an interactive 3D workspace.">
+<title>Devashish Kumar · Developer Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23d9f897'/%3E%3Ctext x='10' y='33' font-family='Arial' font-size='25' font-weight='bold' fill='%2311141e'%3EDK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header class="mast">
- <div class="wrap nav">
-  <a class="brand" href="#top" aria-label="Devashish Kumar, home"><span class="brand-icon" aria-hidden="true">D<span>.</span></span><span>Devashish Kumar</span></a>
-  <nav aria-label="Main navigation"><a href="#galaxy">PR Galaxy</a><a href="#work">Projects</a><a href="#desk">Dev Desk</a></nav>
-  <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
- </div>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header class="header shell">
+  <a class="brand" href="#overview"><span aria-hidden="true">DK</span> Devashish Kumar</a>
+  <nav aria-label="Workspace navigation">
+    <a href="#galaxy" data-zone="galaxy">PR Galaxy</a>
+    <a href="#room" data-zone="room">Server Room</a>
+    <a href="#desk" data-zone="desk">Dev Desk</a>
+  </nav>
+  <a class="contact" href="https://www.linkedin.com/in/devashish-kumar-0a8295253/">LinkedIn</a>
 </header>
-<main id="main">
- <section class="hero" aria-labelledby="page-title">
-  <div class="hero-image" aria-hidden="true"></div>
-  <div class="wrap hero-layout">
-   <div class="hero-content">
-    <p class="eyebrow"><span class="lamp"></span> Software engineering · AI &amp; ML</p>
-    <h1 id="page-title">Devashish<br><em>Kumar.</em></h1>
-    <p class="intro">I build developer tools and applied AI systems, and contribute fixes to the open-source projects behind them.</p>
-    <div class="actions"><a class="button primary" href="#galaxy">Explore the PR Galaxy <span aria-hidden="true">↗</span></a><a class="button ghost" href="#work">Selected projects</a></div>
-   </div>
-   <div class="hero-bottom">
-    <div class="hero-metrics"><a href="#galaxy"><strong>21</strong><span>Merged upstream PRs</span></a><a href="#galaxy"><strong>08</strong><span>Upstream repositories</span></a></div>
-    <a class="hero-feature" href="#galaxy"><span class="ring-mark" aria-hidden="true"></span><span>Featured contribution<strong>Apache Traffic Server #14362</strong></span></a>
-   </div>
-  </div>
- </section>
-
- <section id="galaxy" class="section wrap" aria-labelledby="galaxy-title">
-  <div class="section-heading">
-   <div><p class="eyebrow"><span class="lamp"></span> Open-source contributions</p><h2 id="galaxy-title">PR <em>Galaxy</em></h2></div>
-   <p>Each planet is a repository. Select a planet, then choose an orbiting pull request to see what changed.</p>
-  </div>
-  <div class="explorer">
-   <div class="space" id="space">
-    <canvas id="orbit" tabindex="0" aria-label="3D map of open-source repositories. Use arrow keys to rotate, or use the repository and pull request controls." aria-describedby="map-help"></canvas>
-    <div id="points" aria-label="Galaxy objects"></div>
-    <p id="map-help">Drag to rotate · Select a planet or moon</p>
-    <div class="space-controls"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="reset" aria-label="Reset view">Reset</button></div>
-   </div>
-   <aside class="inspector" aria-label="Contribution details">
-    <div class="inspector-top"><span class="eyebrow"><span class="lamp"></span> Pull request inspector</span><span id="repo-count"></span></div>
-    <label for="repo">Repository</label><select id="repo"></select>
-    <label for="pr">Merged pull request</label><select id="pr"></select>
-    <div class="pr-detail" aria-live="polite">
-     <p id="pr-meta" class="eyebrow"></p><h3 id="pr-title"></h3><p id="pr-summary"></p>
+<main class="shell">
+  <section class="workspace" id="workspace" aria-label="Interactive portfolio">
+    <div class="copy" id="sidebar">
+      <div id="overview-copy">
+        <p class="eyebrow">Software engineering · AI &amp; ML</p>
+        <h1>Devashish<br><em>Kumar.</em></h1>
+        <p class="intro">I build developer tools and applied AI systems, and contribute fixes to the open-source projects behind them.</p>
+        <div class="metrics"><a href="#galaxy"><strong>21</strong> Merged upstream PRs</a><a href="#galaxy"><strong>8</strong> Upstream repositories</a></div>
+        <a class="button primary" href="#galaxy">Explore the PR Galaxy</a>
+      </div>
+      <section id="detail" hidden aria-labelledby="detail-title">
+        <a class="back" href="#overview">Back to overview</a>
+        <p class="eyebrow" id="detail-kicker"></p>
+        <h2 id="detail-title" tabindex="-1"></h2>
+        <div id="detail-content"></div>
+      </section>
     </div>
-    <a class="button primary" id="pr-link" href="https://github.com/apache/trafficserver/pull/14362">Open pull request <span aria-hidden="true">↗</span></a>
-   </aside>
-  </div>
-  <noscript><p><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Adevashish10079">Browse the merged PRs on GitHub</a></p></noscript>
- </section>
-
- <section id="work" class="section room-section" aria-labelledby="work-title">
-  <div class="wrap">
-   <div class="section-heading"><div><p class="eyebrow"><span class="lamp"></span> Selected projects</p><h2 id="work-title">Server <em>Room</em></h2></div><p>Explore the systems behind my GitHub analytics dashboard, scanned-PDF search engine, and shopping cart contribution.</p></div>
-   <div class="room-layout">
-    <div class="room-scene scene" id="room-scene" data-active="0">
-     <div class="scene-glow" aria-hidden="true"></div>
-     <button type="button" class="hotspot rack-a" data-rack="0" aria-controls="rack-detail" aria-pressed="true"><span></span>Pulse</button>
-     <button type="button" class="hotspot rack-b" data-rack="1" aria-controls="rack-detail" aria-pressed="false"><span></span>ScanSift</button>
-     <button type="button" class="hotspot rack-c" data-rack="2" aria-controls="rack-detail" aria-pressed="false"><span></span>ShopSphere</button>
+    <div class="world" id="world">
+      <div class="world-top"><span><i></i><span id="view-label">Workspace overview</span></span><button type="button" id="reset-view" hidden>Reset view</button></div>
+      <canvas id="scene" tabindex="0" aria-label="3D workspace. Use the arrow keys to rotate, or use the workspace navigation to select an area." aria-describedby="controls"></canvas>
+      <div id="scene-labels" aria-label="Objects in the 3D workspace"></div>
+      <div class="scene-unavailable" hidden id="scene-unavailable"><span>3D view unavailable</span><p>Browse the same projects, pull requests and profiles using the workspace navigation.</p></div>
+      <div class="world-bottom"><span id="controls">Drag to orbit · Select an object to inspect</span></div>
     </div>
-    <article class="rack-detail" id="rack-detail" aria-live="polite">
-     <p class="eyebrow" id="rack-label">Full-stack · GitHub analytics</p>
-     <h3 id="rack-name">Pulse</h3>
-     <p id="rack-copy">Compare up to three GitHub repositories by commit activity, issue response and resolution times. Explore how files connect, then inspect the source excerpts behind Pulse AI’s explanations.</p>
-     <ul id="rack-points"><li>Combines duplicate API requests and reuses responses with HTTP ETags.</li><li>Builds dependency graphs from imports and project manifests.</li></ul>
-     <p class="stack" id="rack-stack">Next.js · React · TypeScript · Gemini</p>
-     <div class="actions"><a class="button primary" id="rack-source" href="https://github.com/m25devashishmirai/Open-Source">View source <span aria-hidden="true">↗</span></a><a class="button ghost" id="rack-demo" href="https://open-source-wheat.vercel.app/">Live demo <span aria-hidden="true">↗</span></a></div>
-    </article>
-   </div>
-  </div>
- </section>
-
- <section id="desk" class="section wrap" aria-labelledby="desk-title">
-  <div class="section-heading"><div><p class="eyebrow"><span class="lamp"></span> Skills · Education · Algorithms</p><h2 id="desk-title">Dev <em>Desk</em></h2></div><p>Open the laptop for my stack, the phone for coding profiles, or the bookshelf for my education.</p></div>
-  <div class="room-layout desk-layout">
-   <div class="desk-scene scene">
-    <button type="button" class="hotspot laptop" data-desk="stack" aria-controls="desk-panel" aria-pressed="true"><span></span>Laptop</button>
-    <button type="button" class="hotspot phone" data-desk="coding" aria-controls="desk-panel" aria-pressed="false"><span></span>Phone</button>
-    <button type="button" class="hotspot books" data-desk="education" aria-controls="desk-panel" aria-pressed="false"><span></span>Bookshelf</button>
-   </div>
-   <div class="rack-detail desk-detail" id="desk-panel" aria-live="polite">
-    <div data-pane="stack">
-     <p class="eyebrow">Laptop</p><h3>Technical stack</h3>
-     <dl class="skill-list"><div><dt>Languages</dt><dd>C++, TypeScript, JavaScript, Python</dd></div><div><dt>Web &amp; data</dt><dd>React, Next.js, Node.js, Express, Tailwind CSS, REST APIs, MongoDB</dd></div><div><dt>Testing &amp; delivery</dt><dd>GitHub Actions, Playwright, Vitest, CTest</dd></div></dl>
-    </div>
-    <div data-pane="coding" hidden>
-     <p class="eyebrow">Phone</p><h3>Competitive programming</h3>
-     <div class="coding-links"><a href="https://leetcode.com/u/devashish0711/">LeetCode <strong>122 solved</strong></a><a href="https://codeforces.com/profile/devashish0711">Codeforces <strong>25 solved</strong></a><a href="https://www.codechef.com/users/deep_hogs_92">CodeChef <strong>36 solved</strong></a></div>
-     <p class="caption">Problem counts from my December 2026 résumé.</p>
-    </div>
-    <div data-pane="education" hidden>
-     <p class="eyebrow">Bookshelf</p><h3>Education</h3><p>B.Tech in Artificial Intelligence and Machine Learning</p>
-     <dl class="skill-list"><div><dt>Mirai School of Technology</dt><dd>Ghaziabad, India</dd></div><div><dt>Expected graduation</dt><dd>2029</dd></div><div><dt>First-year CGPA</dt><dd>8.5 / 10</dd></div></dl>
-    </div>
-   </div>
-  </div>
- </section>
-
- <section id="contact" class="contact" aria-labelledby="contact-title">
-  <div class="wrap contact-layout">
-   <div><p class="eyebrow"><span class="lamp"></span> Get in touch</p><h2 id="contact-title">Let’s <em>connect.</em></h2><p>Open to software engineering internships and open-source collaboration.</p></div>
-   <div class="contact-links"><a href="https://www.linkedin.com/in/devashish-kumar-0a8295253/">LinkedIn <span>↗</span></a><a href="https://github.com/devashish10079">GitHub · Personal <span>↗</span></a><a href="https://github.com/m25devashishmirai">GitHub · Mirai <span>↗</span></a></div>
-  </div>
- </section>
+  </section>
+  <nav class="quick" aria-label="Explore the portfolio">
+    <a href="#galaxy"><span class="quick-mark purple"></span><span><strong>PR Galaxy</strong><small>Upstream fixes and contributions</small></span></a>
+    <a href="#room"><span class="quick-mark mint"></span><span><strong>Server Room</strong><small>Pulse, ScanSift, and ShopSphere</small></span></a>
+    <a href="#desk"><span class="quick-mark gold"></span><span><strong>Dev Desk</strong><small>Stack, education, and coding profiles</small></span></a>
+  </nav>
+  <noscript><p class="noscript">Explore my work on <a href="https://github.com/devashish10079">GitHub</a> or connect on <a href="https://www.linkedin.com/in/devashish-kumar-0a8295253/">LinkedIn</a>.</p></noscript>
 </main>
-<footer><div class="wrap"><span>Devashish Kumar</span><a href="#top">Back to top ↑</a></div></footer>
-</body></html>
+<footer class="shell footer">
+  <span>Devashish Kumar · Ghaziabad, India</span>
+  <div><a href="https://github.com/devashish10079">GitHub</a><a href="https://github.com/m25devashishmirai">GitHub · Mirai</a><a href="https://www.linkedin.com/in/devashish-kumar-0a8295253/">LinkedIn</a></div>
+</footer>
+<script type="module" src="/main.js"></script>
+</body>
+</html>
