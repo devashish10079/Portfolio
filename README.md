@@ -2,6 +2,10 @@
 
 A standalone portfolio with an interactive 3D pull-request map, project server room, and developer desk. It uses HTML, CSS, JavaScript, and Canvas without a build step or external dependencies.
 
+## Preview
+
+![Devashish Kumar’s portfolio homepage and interactive PR Galaxy](docs/portfolio-preview.webp)
+
 ## Run locally
 
 From the repository root, run:
